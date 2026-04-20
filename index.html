@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordly — Interactive Dictionary</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside>
+      <div class="sidebar-top">
+        <div class="logo">Word<span>ly</span></div>
+        <div class="logo-tagline">Interactive Dictionary</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Menu</div>
+        <button class="nav-btn active" id="nav-search" data-view="search">
+          <span class="icon">🔍</span> Dictionary
+        </button>
+        <button class="nav-btn" id="nav-favorites" data-view="favorites">
+          <span class="icon">★</span> Saved Words
+          <span
+            id="fav-count"
+            style="
+              margin-left: auto;
+              font-size: 11px;
+              background: rgba(212, 165, 90, 0.2);
+              color: #d4a55a;
+              padding: 2px 8px;
+              border-radius: 99px;
+              display: none;
+            "
+          ></span>
+        </button>
+
+        <div class="nav-label">Recently Searched</div>
+      </nav>
+
+      <div class="recent-words" id="recent-words"></div>
+    </aside>
+
+    <!-- ═══ MAIN ═══ -->
+    <div class="main-wrap">
+      <div class="search-header">
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search for a word…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <button class="btn-search" id="search-btn">Look up</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- Welcome -->
+        <div class="view active" id="view-welcome">
+          <div class="welcome">
+            <div class="welcome-eyebrow">Wordly Dictionary</div>
+            <h1>Every word<br />has a <em>story</em></h1>
+            <p>
+              Look up any English word to discover its pronunciation,
+              definitions, examples, synonyms, and more. Save your favorites to
+              build your personal vocabulary.
+            </p>
+            <div>
+              <div class="section-label">Try these words</div>
+              <div class="suggestion-grid" id="suggestion-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="view" id="view-loading">
+          <div class="loader-wrap">
+            <div class="spinner"></div>
+            <p>Looking that up…</p>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="view" id="view-result">
+          <div id="word-content"></div>
+        </div>
+
+        <!-- Not found -->
+        <div class="view" id="view-notfound">
+          <div class="no-result">
+            <div class="nr-icon">📖</div>
+            <h2>Word not found</h2>
+            <p id="notfound-msg">
+              We couldn't find that word in our dictionary.
+            </p>
+          </div>
+        </div>
+
+        <!-- Favorites -->
+        <div class="view" id="view-favorites">
+          <div class="section-label">Saved Words</div>
+          <div id="fav-list"></div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
